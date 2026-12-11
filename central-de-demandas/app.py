@@ -46,29 +46,141 @@ def inicializar_usuario_padrao():
 
 @app.route('/listar-solicitacoes', methods=['GET'])
 def listar_solicitacoes():
+    id_coord = request.args.get('id_coordenador', '').strip()
     try:
         conexao = conectar_banco()
         cursor = conexao.cursor(dictionary=True)
+
+        id_curso_coord = None
+        nome_curso_coord = None
+
+        # Descobre qual curso o coordenador logado coordena
+        if id_coord:
+            cursor.execute("""
+                SELECT u.id_curso, c.nome_curso
+                FROM usuarios u
+                LEFT JOIN cursos c ON u.id_curso = c.id_curso
+                WHERE u.id_usuario = %s
+            """, (id_coord,))
+            dados_coord = cursor.fetchone()
+            if dados_coord and dados_coord['id_curso']:
+                id_curso_coord = dados_coord['id_curso']
+                nome_curso_coord = dados_coord['nome_curso']
+
         sql = """
             SELECT s.protocolo, s.titulo, s.prioridade, s.coletiva,
                    COALESCE(u.nome, 'Usuário') AS nome_usuario,
                    COALESCE(u.turma, '') AS turma,
+                   COALESCE(cur.nome_curso, 'Não informado') AS nome_curso,
                    COALESCE(c.nome, 'Geral') AS nome_categoria,
-                   COALESCE(st.nome, 'Aberta') AS nome_status
+                   COALESCE(st.nome, 'Recebido') AS nome_status,
+                   COALESCE(coord.nome, 'Coordenação Geral') AS nome_coordenador
             FROM solicitacoes s
             LEFT JOIN usuarios u ON s.id_usuario = u.id_usuario
+            LEFT JOIN cursos cur ON u.id_curso = cur.id_curso
+            LEFT JOIN usuarios coord ON s.id_coordenador = coord.id_usuario
             LEFT JOIN categorias c ON s.id_categoria = c.id_categoria
             LEFT JOIN status_solicitacao st ON s.id_status = st.id_status
-            ORDER BY s.id_solicitacao DESC
         """
+        params = []
+        if id_coord and id_curso_coord:
+            # Filtra demandas do curso do coordenador OU enviadas diretamente para ele
+            sql += " WHERE (u.id_curso = %s OR s.id_coordenador = %s)"
+            params.extend([id_curso_coord, id_coord])
+        elif id_coord:
+            # Se ainda não definiu curso no perfil, mostra as direcionadas a ele ou gerais
+            sql += " WHERE (s.id_coordenador = %s OR s.id_coordenador IS NULL)"
+            params.append(id_coord)
 
-        cursor.execute(sql)
+        sql += " ORDER BY s.id_solicitacao DESC"
+        cursor.execute(sql, tuple(params))
         lista = cursor.fetchall()
         cursor.close()
         conexao.close()
         return jsonify(lista)
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro ao listar: {erro}"}), 500
+
+
+
+
+
+@app.route('/listar-coordenadores', methods=['GET'])
+def listar_coordenadores():
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT u.id_usuario, u.nome,
+                   COALESCE(u.coordenacao, 'Coordenação de Curso') AS coordenacao,
+                   COALESCE(c.nome_curso, 'Geral / Campus') AS nome_curso,
+                   COALESCE(u.foto_perfil, '') AS foto_perfil
+            FROM usuarios u
+            LEFT JOIN cursos c ON u.id_curso = c.id_curso
+            WHERE u.tipo_usuario = 'coordenador'
+            ORDER BY u.nome ASC
+        """)
+        lista = cursor.fetchall()
+        cursor.close()
+        conexao.close()
+        return jsonify(lista)
+    except mysql.connector.Error as erro:
+        return jsonify({"erro": f"Erro ao listar coordenadores: {erro}"}), 500
+
+@app.route('/salvar-perfil-coordenador', methods=['POST'])
+def salvar_perfil_coordenador():
+    id_usuario = request.form.get('id_usuario')
+    nome = (request.form.get('nome') or '').strip()
+    coordenacao = (request.form.get('coordenacao') or 'Coordenação de Curso').strip()
+    nome_curso = (request.form.get('nome_curso') or '').strip()
+    foto = request.files.get('foto_perfil')
+
+    if not id_usuario or not nome:
+        return jsonify({"erro": "Nome e usuário são obrigatórios."}), 400
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor(dictionary=True)
+
+        id_curso = None
+        if nome_curso:
+            cursor.execute("SELECT id_curso FROM cursos WHERE nome_curso = %s", (nome_curso,))
+            curso_db = cursor.fetchone()
+            if curso_db:
+                id_curso = curso_db['id_curso']
+            else:
+                cursor.execute("INSERT INTO cursos (nome_curso) VALUES (%s)", (nome_curso,))
+                id_curso = cursor.lastrowid
+
+        caminho_foto = None
+        if foto and foto.filename:
+            pasta_perfis = os.path.join('static', 'uploads', 'perfis')
+            os.makedirs(pasta_perfis, exist_ok=True)
+            nome_seguro = f"coord_{id_usuario}_{secure_filename(foto.filename)}"
+            foto.save(os.path.join(pasta_perfis, nome_seguro))
+            caminho_foto = f"/static/uploads/perfis/{nome_seguro}"
+
+        if caminho_foto:
+            cursor.execute("""
+                UPDATE usuarios
+                SET nome = %s, coordenacao = %s, id_curso = %s, foto_perfil = %s
+                WHERE id_usuario = %s
+            """, (nome, coordenacao, id_curso, caminho_foto, id_usuario))
+        else:
+            cursor.execute("""
+                UPDATE usuarios
+                SET nome = %s, coordenacao = %s, id_curso = %s
+                WHERE id_usuario = %s
+            """, (nome, coordenacao, id_curso, id_usuario))
+
+        conexao.commit()
+        cursor.close()
+        conexao.close()
+        return jsonify({"mensagem": "Perfil atualizado com sucesso!", "foto_perfil": caminho_foto})
+    except mysql.connector.Error as erro:
+        return jsonify({"erro": f"Erro ao atualizar perfil: {erro}"}), 500
+
+
 
 @app.route('/minhas-solicitacoes', methods=['GET'])
 def minhas_solicitacoes():
@@ -206,6 +318,8 @@ def salvar_solicitacao():
     prioridade = request.form.get('prioridade') or 'Baixa'
     coletiva = 1 if request.form.get('coletiva') == '1' else 0
 
+    id_coordenador = request.form.get('id_coordenador') or None
+
     if not titulo or not descricao:
         return "Erro de validação: Título e descrição são obrigatórios.", 400
 
@@ -259,11 +373,10 @@ def salvar_solicitacao():
         sql = """
             INSERT INTO solicitacoes (
                 protocolo, titulo, descricao, data_criacao, prazo,
-                prioridade, coletiva, id_usuario, id_categoria, id_status
-            )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                prioridade, coletiva, id_usuario, id_categoria, id_status, id_coordenador)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """
-        valores = (protocolo, titulo, descricao, data_criacao, prazo, prioridade, coletiva, id_usuario, id_categoria, id_status)
+        valores = (protocolo, titulo, descricao, data_criacao, prazo, prioridade, coletiva, id_usuario, id_categoria, id_status, id_coordenador)
         cursor.execute(sql, valores)
 
         id_solicitacao_gerado = cursor.lastrowid
@@ -515,6 +628,78 @@ def excluir_mensagem():
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro ao excluir mensagem: {erro}"}), 500
 
+@app.route('/publicar-aviso', methods=['POST'])
+def publicar_aviso():
+    dados = request.get_json()
+    titulo = (dados.get('titulo') or '').strip()
+    mensagem = (dados.get('mensagem') or '').strip()
+    id_coord = dados.get('id_coordenador') or None
+
+    if not titulo or not mensagem:
+        return jsonify({"erro": "Preencha título e mensagem do aviso."}), 400
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+        cursor.execute("""
+            INSERT INTO avisos_coordenacao (titulo, mensagem, id_coordenador)
+            VALUES (%s, %s, %s)
+        """, (titulo, mensagem, id_coord))
+        conexao.commit()
+        cursor.close()
+        conexao.close()
+        return jsonify({"mensagem": "Aviso publicado para os alunos!"})
+    except mysql.connector.Error as erro:
+        return jsonify({"erro": f"Erro ao publicar aviso: {erro}"}), 500
+
+@app.route('/listar-avisos', methods=['GET'])
+def listar_avisos():
+    id_usuario = request.args.get('id_usuario', '').strip()
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor(dictionary=True)
+
+        tipo_user = None
+        id_curso_aluno = None
+
+        if id_usuario:
+            cursor.execute("SELECT tipo_usuario, id_curso FROM usuarios WHERE id_usuario = %s", (id_usuario,))
+            user_info = cursor.fetchone()
+            if user_info:
+                tipo_user = user_info['tipo_usuario']
+                id_curso_aluno = user_info['id_curso']
+
+        sql = """
+            SELECT a.id_aviso, a.titulo, a.mensagem,
+                   DATE_FORMAT(a.data_publicacao, '%d/%m %H:%i') AS data_pub,
+                   COALESCE(u.nome, 'Coordenação') AS autor,
+                   COALESCE(c.nome_curso, 'Geral') AS curso
+            FROM avisos_coordenacao a
+            LEFT JOIN usuarios u ON a.id_coordenador = u.id_usuario
+            LEFT JOIN cursos c ON u.id_curso = c.id_curso
+        """
+        params = []
+
+        if tipo_user == 'coordenador' and id_usuario:
+            # Coordenador vê apenas os próprios comunicados
+            sql += " WHERE a.id_coordenador = %s"
+            params.append(id_usuario)
+        elif tipo_user == 'aluno' and id_curso_aluno:
+            # Aluno vê apenas comunicados do coordenador do seu curso (ou gerais)
+            sql += " WHERE (u.id_curso = %s OR u.id_curso IS NULL)"
+            params.append(id_curso_aluno)
+
+        sql += " ORDER BY a.id_aviso DESC LIMIT 5"
+        cursor.execute(sql, tuple(params))
+        lista = cursor.fetchall()
+        cursor.close()
+        conexao.close()
+        return jsonify(lista)
+    except mysql.connector.Error as erro:
+        return jsonify({"erro": f"Erro ao buscar avisos: {erro}"}), 500
+
+ 
+
 @app.route('/')
 def index():
     return render_template('index.html', csrf_token=session.get('csrf_token'))
@@ -523,4 +708,5 @@ def index():
 if __name__ == '__main__':
     inicializar_usuario_padrao()
     app.run(debug=True)
+
 
