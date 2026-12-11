@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,25 +23,18 @@
       <button id="nav-home" class="active" onclick="navegarPara('dashboard-page')">Página Inicial</button>
       <button id="nav-aluno" onclick="abrirAbaAluno('nova')">Área do Aluno</button>
       <button id="nav-coord" onclick="navegarPara('coordenacao-page')">Painel da Coordenação</button>
-      
       <div style="position: relative; display: inline-block;">
-        <button onclick="toggleNotificacoes()" class="btn-icon" style="background:none; border:none; cursor:pointer; font-size:1.1rem; padding: 0 4px;">🔔</button>
-        <div id="popover-notificacoes" class="notif-popover hidden">
-          <div class="notif-header">Notificações</div>
-          <div class="notif-item">
-            <span class="dot red"></span>
-            <div>Nova solicitação de alta prioridade recebida (#2026-023)<br><small>Agora</small></div>
-          </div>
-          <div class="notif-item">
-            <span class="dot blue"></span>
-            <div>Solicitação #2026-015 atualizada para Em Andamento<br><small>5 min</small></div>
-          </div>
-          <div class="notif-item">
-            <span class="dot yellow"></span>
-            <div>3 solicitações aguardam análise há mais de 24h<br><small>1h</small></div>
-          </div>
-        </div>
+        <button type="button" onclick="abrirModalAvisosTopo()" title="Comunicados da Coordenação" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #334155; position: relative;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="badge-qtd-avisos" style="display: none; position: absolute; top: -5px; right: -5px; background: #dc2626; color: #ffffff; font-size: 0.68rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; align-items: center; justify-content: center; padding: 0 4px;">0</span>
+        </button>
       </div>
+
+      
+      
 
       <button onclick="fazerLogout()" class="btn-logout">🚪</button>
     </div>
@@ -151,46 +145,156 @@
   </body>
 
   <div id="dashboard-page" class="page">
-    <main class="main-content">
-      <div class="status-badge">
-        <span class="status-pill">• Sistema Ativo — IFPI Campus Paulistana</span>
+      <main class="main-content" style="max-width: 100%; padding-top: 0;">
+      <div class="hero-chique">
+        <div class="badge-campus-chique">
+          <span style="width: 8px; height: 8px; background: #16a34a; border-radius: 50%; display: inline-block;"></span>
+          Sistema Ativo — IFPI Campus Paulistana
+        </div>
+        <h1>Central de Demandas<br><span>da Coordenação</span></h1>
+        <p>Registre, acompanhe e resolva suas demandas acadêmicas de forma transparente, organizada e eficiente.</p>
       </div>
 
-      <div class="dashboard-title">
-        <h2>Central de Demandas<br>da Coordenação</h2>
-        <p>Registre, acompanhe e resolva suas demandas acadêmicas de forma transparente e eficiente.</p>
-      </div>
-
-      <div class="cards-grid">
-        <div class="action-card">
-          <div class="card-icon bg-green">📄</div>
-          <h3>Nova Solicitação</h3>
-          <p>Registre um problema ou dúvida diretamente para a coordenação.</p>
-          <a href="#" onclick="abrirAbaAluno('nova')">Abrir formulário &gt;</a>
+        
+      <div id="cards-aluno-home" class="cards-grid cards-grid-chique">
+        <!-- Card 1: Nova Solicitação -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('aluno-page', 'nova')">
+          <div>
+            <div class="icone-box" style="background: #dcfce7; color: #16a34a;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+            <h3>Nova Solicitação</h3>
+            <p>Registre um problema, solicitação coletiva ou dúvida diretamente para a coordenação do seu curso.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('aluno-page', 'nova')" class="btn-card-primario">Abrir formulário →</a>
         </div>
 
-        <div class="action-card">
-          <div class="card-icon bg-blue">🔍</div>
-          <h3>Acompanhar Solicitação</h3>
-          <p>Consulte o status da sua demanda usando o código de protocolo.</p>
-          <a href="#" onclick="abrirAbaAluno('acompanhar')">Buscar protocolo &gt;</a>
+        <!-- Card 2: Acompanhar Solicitação -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('aluno-page', 'acompanhar')">
+          <div>
+            <div class="icone-box" style="background: #eff6ff; color: #2563eb;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Acompanhar Solicitação</h3>
+            <p>Consulte o andamento em tempo real e converse com a coordenação usando o código de protocolo.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('aluno-page', 'acompanhar')" class="btn-card-secundario">Buscar protocolo →</a>
         </div>
 
-        <div class="action-card">
-          <div class="card-icon bg-purple">📊</div>
-          <h3>Painel da Coordenação</h3>
-          <p>Acesse métricas, fila inteligente e gerencie as demandas.</p>
-          <a href="#" onclick="navegarPara('coordenacao-page')">Acessar painel &gt;</a>
+        <!-- Card 3: Painel da Coordenação (visível apenas para coordenadores, igual ao original) -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('coordenacao-page')">
+          <div>
+            <div class="icone-box" style="background: #fef3c7; color: #d97706;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"/>
+                <path d="M18 20V4"/>
+                <path d="M6 20v-4"/>
+              </svg>
+            </div>
+            <h3>Painel da Coordenação</h3>
+            <p>Acesse métricas, fila inteligente e gerencie as demandas do seu curso.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('coordenacao-page')" class="btn-card-secundario">Acessar painel →</a>
         </div>
       </div>
 
-      <div class="stats-bar">
-        <div class="stat-item"><div class="number">24</div><div class="label">Solicitações Abertas</div></div>
-        <div class="stat-item"><div class="number">7</div><div class="label">Alta Prioridade</div></div>
-        <div class="stat-item"><div class="number">12</div><div class="label">Em Análise</div></div>
-        <div class="stat-item"><div class="number">5</div><div class="label">Resolvidas Hoje</div></div>
+            <!-- Atalhos Exclusivos da Coordenação (oculto para alunos) -->
+      <div id="atalhos-coord-home" style="display: none; max-width: 880px; margin: 12px auto 32px auto; padding: 0 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+          
+          <div class="card-acao-chique" onclick="navegarPara('coordenacao-page')">
+            <div>
+              <div class="icone-box" style="background: #dcfce7; color: #16a34a;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <h3>Fila de Demandas</h3>
+              <p>Gerencie, responda e atualize o status das solicitações enviadas pelos alunos do seu curso.</p>
+            </div>
+            <span class="btn-card-primario">Abrir fila →</span>
+          </div>
+
+          <div class="card-acao-chique" onclick="navegarPara('coordenacao-page'); setTimeout(() => document.getElementById('aviso-titulo')?.focus(), 200);">
+            <div>
+              <div class="icone-box" style="background: #fef3c7; color: #d97706;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <h3>Publicar Comunicado</h3>
+              <p>Envie avisos gerais sobre prazos, horários e matrículas direto para a tela dos estudantes.</p>
+            </div>
+            <span class="btn-card-secundario">Criar aviso →</span>
+          </div>
+
+          <div class="card-acao-chique" onclick="abrirModalPerfilCoord()">
+            <div>
+              <div class="icone-box" style="background: #eff6ff; color: #2563eb;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <h3>Meu Perfil e Curso</h3>
+              <p>Atualize sua foto de exibição, cargo e o curso vinculado ao seu atendimento.</p>
+            </div>
+            <span class="btn-card-secundario">Editar perfil →</span>
+          </div>
+
+        </div>
       </div>
-    </main>
+
+
+
+            <!-- Mantido oculto apenas para compatibilidade com o JS -->
+      <div class="stats-bar" style="display: none;">
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+      </div>
+
+      <!-- Faixa Elegante de Orientação ao Estudante -->
+      <div id="guia-aluno-home" style="max-width: 880px; margin: 26px auto 40px auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px 28px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04);">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; text-align: center;">
+          Como funciona o atendimento digital
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: left;">
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Registre sua demanda</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Escolha a categoria, anexe documentos se precisar e direcione ao coordenador do seu curso.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Guarde seu protocolo</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Você recebe na hora um código único (PROT-...) para consultar o status sem precisar ir à secretaria.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Acompanhe e responda</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Receba atualizações de etapa e troque mensagens direto com a coordenação pelo chat do pedido.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
 
     <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
   </div>
@@ -258,6 +362,41 @@
                 <button type="button" class="chip" onclick="ativarChip(this)">Outros</button>
               </div>
             </div>
+
+          <div class="form-group">
+            <label>Coordenador Destinatário</label>
+            <input type="hidden" id="input-id-coordenador" name="id_coordenador" value="">
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" onclick="abrirModalCoordenadores()" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; background: #ffffff; border: 1.5px solid #16a34a; border-radius: 999px; color: #166534; font-weight: 600; font-size: 0.88rem; cursor: pointer; box-shadow: 0 2px 5px rgba(22, 101, 52, 0.08);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                Escolher Coordenador
+              </button>
+
+              <span id="label-coord-escolhido" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 999px; font-size: 0.85rem; color: #166534; font-weight: 600;">
+                Qualquer Coordenador
+              </span>
+            </div>
+          </div>
+
+
+
+            <div id="card-coordenador" style="display: none; margin-top: 10px; padding: 12px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; align-items: center; gap: 12px;">
+              <img id="coord-foto" src="" alt="Foto" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; display: none;">
+              <div id="coord-avatar-letra" style="width: 48px; height: 48px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">C</div>
+              <div>
+                <div id="coord-nome" style="font-weight: 700; color: #0f172a; font-size: 0.95rem;"></div>
+                <div id="coord-cargo" style="font-size: 0.82rem; color: #166534; font-weight: 600;"></div>
+                <div id="coord-curso" style="font-size: 0.8rem; color: #475569;"></div>
+              </div>
+            </div>
+          
+
 
             <div class="priority-box">
               <span class="priority-box-title">DEFINIÇÃO DE PRIORIDADE</span>
@@ -440,6 +579,29 @@
   <div id="coordenacao-page" class="page">
     <main class="main-content" style="max-width: 1200px;">
       
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img id="header-coord-foto" src="" alt="Foto" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; display: none;">
+        <div id="header-coord-letra" style="width: 44px; height: 44px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; border: 1px solid #86efac;">
+          C
+        </div>
+        <div>
+          <div id="header-coord-nome" style="font-weight: 700; color: #0f172a; font-size: 0.98rem;">Coordenação de Curso</div>
+          <div id="header-coord-curso" style="font-size: 0.82rem; color: #166534; font-weight: 600;">IFPI • Campus Paulistana</div>
+        </div>
+      </div>
+
+      <button type="button" onclick="abrirModalPerfilCoord()" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #f8fafc; color: #166534; border: 1.5px solid #bbf7d0; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Editar Perfil
+      </button>
+    </div>
+
+
+
       <div class="alert-banner-red">
         <div class="alert-content">
           <span class="alert-icon">⚠️</span>
@@ -579,57 +741,34 @@
           </div>
         </div>
 
-        <div class="coord-card">
-          <div class="coord-card-header">
-            <h3>Tipos de Problema</h3>
-            <div class="toggle-chart">
-              <button class="chart-btn" onclick="mudarGrafico('pizza')">Pizza</button>
-              <button class="chart-btn active" onclick="mudarGrafico('barras')">Barras</button>
-            </div>
-          </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 18px;">
+  
+  <!-- 1. Publicar Aviso Rápido para os Alunos -->
+  <div>
+    <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: #0f172a;">📢 Publicar Aviso aos Alunos</h3>
+    <p style="margin: 0 0 10px 0; font-size: 0.8rem; color: #64748b;">Evite demandas repetidas enviando um comunicado direto para a tela inicial dos estudantes.</p>
+    <input type="text" id="aviso-titulo" placeholder="Título (ex: Ajuste de Matrícula)" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.86rem; margin-bottom: 8px;">
+    <textarea id="aviso-mensagem" rows="2" placeholder="Escreva o comunicado para as turmas..." style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.86rem; margin-bottom: 8px; resize: vertical;"></textarea>
+    <button type="button" onclick="publicarAvisoCoord()" style="width: 100%; padding: 9px; background: #166534; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
+      Publicar Comunicado
+    </button>
+  </div>
 
-          <div id="chart-barras" class="bar-chart-sim">
-            <div class="chart-bars-wrapper">
-              <div class="bar-col"><div class="bar dark" style="height: 60%;"></div><div class="bar light" style="height: 35%;"></div><span>Seg</span></div>
-              <div class="bar-col"><div class="bar dark" style="height: 80%;"></div><div class="bar light" style="height: 50%;"></div><span>Ter</span></div>
-              <div class="bar-col"><div class="bar dark" style="height: 45%;"></div><div class="bar light" style="height: 40%;"></div><span>Qua</span></div>
-              <div class="bar-col"><div class="bar dark" style="height: 95%;"></div><div class="bar light" style="height: 65%;"></div><span>Qui</span></div>
-              <div class="bar-col"><div class="bar dark" style="height: 70%;"></div><div class="bar light" style="height: 45%;"></div><span>Sex</span></div>
-            </div>
-            <div class="chart-legend">
-              <span><strong class="sq dark"></strong> Abertas</span>
-              <span><strong class="sq light"></strong> Resolvidas</span>
-            </div>
-          </div>
+  <!-- 2. Demandas Coletivas em Destaque -->
+  <div style="border-top: 1px solid #f1f5f9; padding-top: 14px;">
+    <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; color: #0f172a;">👥 Demandas Coletivas (Turma Inteira)</h3>
+    <div id="lista-coletivas-destaque" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem; color: #475569;">
+      <span>Nenhuma demanda coletiva pendente.</span>
+    </div>
+  </div>
 
-          <div id="chart-pizza" class="pizza-chart-sim hidden">
-            <div class="donut-ring"></div>
-            <ul class="pizza-legend">
-              <li><span>• Matrícula</span> <strong>35%</strong></li>
-              <li><span>• Documentação</span> <strong>25%</strong></li>
-              <li><span>• Horários</span> <strong>20%</strong></li>
-              <li><span>• Estrutura</span> <strong>12%</strong></li>
-              <li><span>• Outros</span> <strong>8%</strong></li>
-            </ul>
-          </div>
+</div>
 
-          <div class="semana-atual-box">
-            <span class="sa-title">SEMANA ATUAL</span>
-            <div class="sa-grid">
-              <div><strong class="sa-val">37</strong><small>Resolvidas</small></div>
-              <div><strong class="sa-val">50</strong><small>Novas</small></div>
-              <div><strong class="sa-val">74%</strong><small>Taxa resolução</small></div>
-              <div><strong class="sa-val">2.3h</strong><small>Tempo médio</small></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </main>
 
     <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
   </div>
+  </main>
+</div>
 <!-- Modal Personalizado de Sucesso -->
 <div id="modal-sucesso" class="hidden" style="position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
   <div style="background: #ffffff; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); animation: fadeIn 0.25s ease;">
@@ -652,9 +791,11 @@
 </div>
 <!-- Notificação Flutuante Moderna (Toast) -->
   <div id="toast-notificacao" style="position: fixed; top: 24px; right: 24px; z-index: 10000; display: none; align-items: center; gap: 12px; background: #ffffff; border-left: 5px solid #16a34a; color: #1e293b; padding: 1rem 1.35rem; border-radius: 10px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); font-size: 0.92rem; font-weight: 500; max-width: 380px;">
-    <span id="toast-icone" style="font-size: 1.25rem;">✅</span>
-    <span id="toast-texto">Mensagem aqui</span>
-  </div>
+  <span id="toast-texto">Mensagem aqui</span>
+  <span id="toast-icone" style="font-size: 1.25rem;">✅</span>
+</div>
+
+
 <!-- Modal Moderno para Edição e Confirmação -->
 <div id="modal-acao" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10001; align-items: center; justify-content: center; padding: 1rem;">
   <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
@@ -667,6 +808,79 @@
     </div>
   </div>
 </div>
+
+<!-- Modal de Seleção de Coordenadores -->
+<div id="modal-coordenadores" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10002; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="margin: 0; font-size: 1.1rem; color: #0f172a;">👥 Escolha o Coordenador</h3>
+      <button type="button" onclick="fecharModalCoordenadores()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">✖</button>
+    </div>
+
+    <div id="lista-cards-coordenadores" style="display: flex; flex-direction: column; gap: 10px;"></div>
+  </div>
+</div>
+
+<!-- Modal de Perfil do Coordenador -->
+<div id="modal-perfil-coord" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10003; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="margin: 0; font-size: 1.1rem; color: #0f172a;">👤 Perfil da Coordenação</h3>
+      <button type="button" onclick="fecharModalPerfilCoord()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">✖</button>
+    </div>
+
+    <form id="form-perfil-coord" onsubmit="salvarPerfilCoordenador(event)" style="display: flex; flex-direction: column; gap: 12px;">
+      <!-- Pré-visualização da Foto Redonda -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px;">
+        <img id="preview-foto-coord" src="" alt="Foto" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #16a34a; display: none;">
+        <div id="preview-letra-coord" style="width: 76px; height: 76px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.8rem; display: flex; align-items: center; justify-content: center;">C</div>
+        <label style="font-size: 0.82rem; color: #15803d; font-weight: 600; cursor: pointer; text-decoration: underline;">
+          📷 Escolher Foto de Perfil
+          <input type="file" id="input-foto-coord" name="foto_perfil" accept="image/*" style="display: none;" onchange="previewImagemCoord(event)">
+        </label>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Nome Completo</label>
+        <input type="text" id="perfil-coord-nome" name="nome" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Coordenação / Cargo</label>
+        <input type="text" id="perfil-coord-cargo" name="coordenacao" placeholder="Ex: Coordenação de Informática" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Curso que Coordena</label>
+        <input type="text" id="perfil-coord-curso" name="nome_curso" placeholder="Ex: Técnico em Informática" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+        <button type="button" onclick="fecharModalPerfilCoord()" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">Cancelar</button>
+        <button type="submit" style="background: #15803d; color: #ffffff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">Salvar Perfil</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+ <!-- Modal de Comunicados da Coordenação (abre ao clicar no sininho) -->
+<div id="modal-avisos-topo" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10004; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 16px; padding: 1.5rem; width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="display: inline-block; width: 4px; height: 18px; background: #16a34a; border-radius: 2px;"></span>
+        <h3 style="margin: 0; font-size: 1.05rem; color: #0f172a;">Comunicados da Coordenação</h3>
+      </div>
+      <button type="button" onclick="fecharModalAvisosTopo()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">✖</button>
+    </div>
+
+    <div id="lista-avisos-aluno" style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="color: #94a3b8; font-size: 0.9rem;">Nenhum comunicado publicado no momento.</span>
+    </div>
+  </div>
+</div>
+
+
 
   <script>
 
@@ -743,6 +957,9 @@
         const cardsInicio = document.querySelectorAll('#dashboard-page .action-card');
         const tabNova = document.getElementById('tab-btn-nova');
 
+        ajustarHomePorPerfil(dados.tipo_usuario);
+
+
         if (dados.tipo_usuario === 'coordenador') {
           if (btnCoord) btnCoord.style.display = 'inline-block';
           if (btnAluno) btnAluno.style.display = 'none';
@@ -801,8 +1018,18 @@
 
         async function carregarFilaCoordenacao() {
       try {
-        const resp = await fetch('/listar-solicitacoes');
-        const lista = await resp.json();
+      atualizarHeaderCoordenador();
+  
+      const urlLista = (typeof idUsuarioLogado !== 'undefined' && idUsuarioLogado)
+        ? `/listar-solicitacoes?id_coordenador=${idUsuarioLogado}`
+        : '/listar-solicitacoes';
+      const resp = await fetch(urlLista);
+      const lista = await resp.json();
+      if (!Array.isArray(lista)) {
+        console.error('Erro retornado pelo servidor:', lista);
+        return;
+      }
+
         const tbody = document.getElementById('tbody-fila');
         tbody.innerHTML = '';
 
@@ -842,6 +1069,9 @@
               </td>
             </tr>`;
         });
+
+        atualizarDemandasColetivas(lista);
+
 
         // Atualiza os 6 quadrados de cima (KPIs) no Painel da Coordenação
         const kpis = document.querySelectorAll('#coordenacao-page .kpi-val');
@@ -1398,6 +1628,7 @@
       }
     }
 
+
     async function carregarMinhasSolicitacoes() {
       const box = document.getElementById('box-minhas-solicitacoes');
       const listaDiv = document.getElementById('lista-meus-protocolos');
@@ -1441,8 +1672,268 @@
       buscarProtocolo();
     }
 
+ 
+        let listaCoordenadoresCache = [];
+
+    async function carregarCoordenadores() {
+      try {
+        const resp = await fetch('/listar-coordenadores');
+        listaCoordenadoresCache = await resp.json();
+      } catch (e) {
+        console.error('Erro ao carregar coordenadores:', e);
+      }
+    }
+
+    function abrirModalCoordenadores() {
+      const container = document.getElementById('lista-cards-coordenadores');
+      container.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc;">
+          <div>
+            <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem;">Qualquer Coordenador </div>
+            <div style="font-size: 0.8rem; color: #64748b;">Encaminhamento padrão da coordenação</div>
+          </div>
+          <button type="button" onclick="selecionarCoordenador('', 'Qualquer Coordenador ')" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">Selecionar</button>
+        </div>
+      `;
+
+      listaCoordenadoresCache.forEach(c => {
+        const avatarHtml = c.foto_perfil
+          ? `<img src="${c.foto_perfil}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; flex-shrink: 0;">`
+          : `<div style="width: 48px; height: 48px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${c.nome.charAt(0).toUpperCase()}</div>`;
+
+        container.innerHTML += `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              ${avatarHtml}
+              <div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">${c.nome}</div>
+                <div style="font-size: 0.82rem; color: #166534; font-weight: 600;">${c.coordenacao}</div>
+                <div style="font-size: 0.8rem; color: #475569;">Curso: ${c.nome_curso}</div>
+              </div>
+            </div>
+            <button type="button" onclick="selecionarCoordenador('${c.id_usuario}', '${c.nome} (${c.nome_curso})')" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.82rem; cursor: pointer; flex-shrink: 0;">Selecionar</button>
+          </div>
+        `;
+      });
+
+      document.getElementById('modal-coordenadores').style.display = 'flex';
+    }
+
+    function fecharModalCoordenadores() {
+      document.getElementById('modal-coordenadores').style.display = 'none';
+    }
+
+    function selecionarCoordenador(id, textoExibicao) {
+      document.getElementById('input-id-coordenador').value = id;
+      document.getElementById('label-coord-escolhido').innerText = `✓ ${textoExibicao}`;
+      fecharModalCoordenadores();
+    }
+
+    carregarCoordenadores();
+
+    async function abrirModalPerfilCoord() {
+      await carregarCoordenadores();
+      const meuPerfil = listaCoordenadoresCache.find(c => String(c.id_usuario) === String(idUsuarioLogado));
+
+      document.getElementById('perfil-coord-nome').value = meuPerfil ? meuPerfil.nome : '';
+      document.getElementById('perfil-coord-cargo').value = meuPerfil ? meuPerfil.coordenacao : 'Coordenação de Curso';
+      document.getElementById('perfil-coord-curso').value = (meuPerfil && meuPerfil.nome_curso !== 'Geral / Campus') ? meuPerfil.nome_curso : '';
+
+      const img = document.getElementById('preview-foto-coord');
+      const letra = document.getElementById('preview-letra-coord');
+
+      if (meuPerfil && meuPerfil.foto_perfil) {
+        img.src = meuPerfil.foto_perfil;
+        img.style.display = 'block';
+        letra.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        letra.innerText = (meuPerfil ? meuPerfil.nome : 'C').charAt(0).toUpperCase();
+        letra.style.display = 'flex';
+      }
+
+      document.getElementById('modal-perfil-coord').style.display = 'flex';
+    }
+
+    function fecharModalPerfilCoord() {
+      document.getElementById('modal-perfil-coord').style.display = 'none';
+    }
+
+    function previewImagemCoord(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('preview-foto-coord');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('preview-letra-coord').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function salvarPerfilCoordenador(event) {
+      event.preventDefault();
+      const form = document.getElementById('form-perfil-coord');
+      const formData = new FormData(form);
+      formData.append('id_usuario', idUsuarioLogado);
+
+      const resp = await fetch('/salvar-perfil-coordenador', {
+        method: 'POST',
+        body: formData
+      });
+      const dados = await resp.json();
+
+      if (resp.ok) {
+        mostrarToast(dados.mensagem || 'Perfil salvo com sucesso!');
+        fecharModalPerfilCoord();
+        carregarCoordenadores();
+        carregarFilaCoordenacao();
+        atualizarHeaderCoordenador();
+
+      } else {
+      }
+
+    }
+
+      carregarFilaCoordenacao();
+
+    async function atualizarHeaderCoordenador() {
+      if (typeof idUsuarioLogado === 'undefined' || !idUsuarioLogado) return;
+      await carregarCoordenadores();
+      const meuPerfil = listaCoordenadoresCache.find(c => String(c.id_usuario) === String(idUsuarioLogado));
+      if (!meuPerfil) return;
+
+      document.getElementById('header-coord-nome').innerText = meuPerfil.nome;
+      document.getElementById('header-coord-curso').innerText = `${meuPerfil.coordenacao} • ${meuPerfil.nome_curso}`;
+
+      const img = document.getElementById('header-coord-foto');
+      const letra = document.getElementById('header-coord-letra');
+      if (meuPerfil.foto_perfil) {
+        img.src = meuPerfil.foto_perfil;
+        img.style.display = 'block';
+        letra.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        letra.innerText = meuPerfil.nome.charAt(0).toUpperCase();
+        letra.style.display = 'flex';
+      }
+    }
+
+    async function publicarAvisoCoord() {
+      const titulo = document.getElementById('aviso-titulo').value.trim();
+      const mensagem = document.getElementById('aviso-mensagem').value.trim();
+
+      if (!titulo || !mensagem) {
+        mostrarToast('Preencha o título e a mensagem do aviso.', 'erro');
+        return;
+      }
+
+      const resp = await fetch('/publicar-aviso', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          titulo,
+          mensagem,
+          id_coordenador: typeof idUsuarioLogado !== 'undefined' ? idUsuarioLogado : null
+        })
+      });
+
+      const dados = await resp.json();
+      if (resp.ok) {
+        mostrarToast(dados.mensagem || 'Aviso publicado com sucesso!');
+        document.getElementById('aviso-titulo').value = '';
+        document.getElementById('aviso-mensagem').value = '';
+        carregarAvisosAlunos();
+      } else {
+        mostrarToast(dados.erro || 'Erro ao publicar aviso.', 'erro');
+      }
+    }
+
+       async function carregarAvisosAlunos() {
+      const listaEl = document.getElementById('lista-avisos-aluno');
+      const badge = document.getElementById('badge-qtd-avisos');
+      if (!listaEl) return;
+
+      try {
+        const urlAvisos = (typeof idUsuarioLogado !== 'undefined' && idUsuarioLogado)
+          ? `/listar-avisos?id_usuario=${idUsuarioLogado}`
+          : '/listar-avisos';
+
+        const resp = await fetch(urlAvisos);
+        const avisos = await resp.json();
+
+        if (!Array.isArray(avisos) || avisos.length === 0) {
+          listaEl.innerHTML = '<span style="color: #94a3b8; font-size: 0.9rem;">Nenhum comunicado publicado no momento.</span>';
+          if (badge) badge.style.display = 'none';
+          return;
+        }
+
+        if (badge) {
+          badge.innerText = avisos.length;
+          badge.style.display = 'flex';
+        }
+
+        listaEl.innerHTML = avisos.map(a => `
+          <div style="background: #f8fafc; border-left: 3px solid #16a34a; border-radius: 8px; padding: 12px 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px;">
+              <strong style="color: #0f172a; font-size: 0.94rem;">${a.titulo}</strong>
+              <span style="font-size: 0.76rem; color: #166534; background: #dcfce7; padding: 2px 9px; border-radius: 999px; font-weight: 600;">${a.autor} • ${a.curso} • ${a.data_pub}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.87rem; color: #475569; line-height: 1.45;">${a.mensagem}</p>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error('Erro ao carregar avisos:', e);
+      }
+    }
+
+    function abrirModalAvisosTopo() {
+      carregarAvisosAlunos();
+      document.getElementById('modal-avisos-topo').style.display = 'flex';
+    }
+
+    function fecharModalAvisosTopo() {
+      document.getElementById('modal-avisos-topo').style.display = 'none';
+    }
+
+
+    function atualizarDemandasColetivas(lista) {
+      const box = document.getElementById('lista-coletivas-destaque');
+      if (!box) return;
+
+      const coletivas = (lista || []).filter(item => Number(item.coletiva) === 1 && item.nome_status !== 'Resolvida');
+      if (coletivas.length === 0) {
+        box.innerHTML = '<span>Nenhuma demanda coletiva pendente.</span>';
+        return;
+      }
+
+      box.innerHTML = coletivas.map(c => `
+        <div style="padding: 8px 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <div>
+            <div style="font-weight: 700; color: #991b1b; font-size: 0.82rem;">${c.titulo}</div>
+            <div style="font-size: 0.76rem; color: #7f1d1d;">${c.nome_usuario} ${c.turma ? '• ' + c.turma : ''}</div>
+          </div>
+          <button type="button" onclick="abrirDetalhesProtocolo('${c.protocolo}')" style="background: #dc2626; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer;">Ver</button>
+        </div>
+      `).join('');
+    }
+
+    carregarAvisosAlunos();
+
+        function ajustarHomePorPerfil(tipo) {
+      const isCoord = (tipo === 'coordenador');
+      const cardsAluno = document.getElementById('cards-aluno-home');
+      const guiaAluno = document.getElementById('guia-aluno-home');
+      const atalhosCoord = document.getElementById('atalhos-coord-home');
+
+      if (cardsAluno) cardsAluno.style.display = isCoord ? 'none' : 'grid';
+      if (guiaAluno) guiaAluno.style.display = isCoord ? 'none' : 'block';
+      if (atalhosCoord) atalhosCoord.style.display = isCoord ? 'block' : 'none';
+    }
 
 
   </script>
  </body>
 </html>
+
