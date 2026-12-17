@@ -1,103 +1,73 @@
-#Central de Demandas Estudantis — IFPI Campus Paulistana
+# 📋 Central de Demandas – Setor de Coordenação (IFPI)
 
-Sistema web desenvolvido para a disciplina de **Programação Avançada para Web** (IFPI — Campus Paulistana), com o objetivo de centralizar, priorizar e acompanhar solicitações acadêmicas e administrativas enviadas pelos estudantes à Coordenação de Curso.
+Plataforma web desenvolvida para centralizar, organizar e agilizar a comunicação e o atendimento de demandas acadêmicas entre estudantes e coordenadores de curso do **Instituto Federal do Piauí (IFPI) – Campus Paulistana**.
 
----
-
-## 🎯 Objetivo do Projeto
-
-Substituir atendimentos informais e dispersos por um fluxo organizado com geração de protocolo único, cálculo automático de prioridade (individual ou coletiva da turma), histórico de comunicação integrado e painel gerencial para a coordenação.
+🔗 **Acesse o sistema online:** https://central-demandas-ifpi.onrender.com
 
 ---
 
-## Tecnologias Utilizadas
+## 🎯 Problema e Solução
+Antes do sistema, as solicitações dos alunos chegavam de forma dispersa por e-mail, mensagens informais ou intermediadas por líderes de turma, dificultando a triagem, a priorização e o acompanhamento dos pedidos.
 
-* **Back-end:** Python 3 com **Flask**
-* **Front-end:** HTML5, CSS3 e JavaScript (Fetch API)
-* **Banco de Dados:** MySQL 8 (`central_demandas`)
-* **Segurança:** `werkzeug.security` (Hash `scrypt`), `secrets` (Token CSRF), Expressões Regulares (`re`) e Queries Parametrizadas (`mysql-connector-python`)
+A **Central de Demandas IFPI** oferece um canal único e acessível (desktop e mobile) onde o aluno registra sua solicitação com nível de urgência, acompanha o andamento em tempo real por protocolo e conversa diretamente com a coordenação.
 
 ---
 
-## Funcionalidades Implementadas
+## ✨ Principais Funcionalidades
 
-### 1. Autenticação e Controle de Acesso (RBAC)
-* **Cadastro e Login com Senha Individual:** Cada usuário cria sua própria senha (mínimo 6 caracteres), armazenada com hash criptográfico irreversível (`scrypt` + salt).
-* **Identificação Automática pelo Padrão SUAP:** O sistema valida o formato da matrícula via expressão regular (`regex`) e define automaticamente o nível de permissão:
-  * **Estudante (`aluno`):** Matrícula acadêmica alfanumérica (ex: `2025120IIPI0047`). Acessa apenas a abertura e o acompanhamento de solicitações.
-  * **Coordenação / Servidor (`coordenador`):** Matrícula SIAPE de 7 dígitos numéricos (ex: `2044342`). Acessa o Painel da Coordenação, a fila geral de demandas e o histórico de atendimento.
+### 👨‍🎓 Área do Aluno
+* **Autenticação e Vínculo Automático por Curso:** Validação no padrão de matrícula institucional do IFPI, identificando automaticamente o curso pela sigla (`IADM` – Administração, `IMIN` – Mineração, `IAGP` – Agropecuária e `IIPI` – Informática).
+* **Registro de Solicitações:** Abertura de demandas com título, categoria, descrição, anexo de arquivos, marcação de demanda coletiva e nível de prioridade (`Baixa`, `Média`, `Alta`).
+* **Acompanhamento por Protocolo:** Geração automática de código único (`PROT-AAAAMMDD-XXXX`), linha do tempo de status, chat direto com a coordenação, edição/exclusão pelo autor e avaliação de resolução.
+* **Mural de Comunicados Segmentado:** Recebimento de avisos publicados pela coordenação, com filtragem automática por curso e turma específica (pelo prefixo da matrícula).
+* **Recuperação de Senha:** Redefinição segura via link com token temporário enviado por e-mail.
 
-### 2. Formulários com Validação e Segurança
-* **Login e Cadastro de Usuários:** Conferência de campos obrigatórios, tamanho mínimo de senha e formato de matrícula SUAP.
-* **Nova Solicitação:** Registro de demandas individuais ou **coletivas da turma**, seleção de categoria, cálculo automático de prioridade (**Alta**, **Média** ou **Baixa**), proteção contra CSRF (`csrf_token` na sessão) e upload de documentos comprobatórios (**PDF, PNG, JPG**).
-* **Consulta e Chat de Comunicação:** Busca por número de protocolo com exibição de anexos (download/visualização) e troca de mensagens em tempo real entre aluno e coordenação.
-
-### 3. Operações CRUD em Tabelas Relacionadas
-O sistema realiza operações completas de **Cadastrar (`INSERT`)**, **Consultar (`SELECT`)**, **Editar (`UPDATE`)** e **Excluir (`DELETE`)** integradas entre tabelas ligadas por chaves estrangeiras (`FOREIGN KEY`):
-* **Tabela `solicitacoes`:** Criação de demandas com protocolo único (`PROT-AAAAMMDD-XXXX`), consulta detalhada com `LEFT JOIN` (`usuarios`, `cursos`, `categorias`, `status_solicitacao`), edição da descrição e exclusão da solicitação.
-* **Tabela `mensagens` (ligada via `id_solicitacao`):** Envio, listagem cronológica, edição e exclusão de mensagens vinculadas a cada protocolo.
-* **Tabela `anexos` (ligada via `id_solicitacao`):** Upload de arquivos armazenados em `static/uploads/` e vinculação automática ao protocolo.
-
-### 4. Painel da Coordenação
-* **Indicadores em Tempo Real (KPIs):** Contagem automática de solicitações abertas, por nível de prioridade (Alta, Média, Baixa), em andamento e resolvidas diretamente do MySQL.
-* **Fila Inteligente:** Listagem dinâmica das demandas com destaque visual para **Solicitações Coletivas da Turma**, filtro por prioridade e acesso rápido ao atendimento.
+### 🧑‍💼 Painel da Coordenação
+* **Dashboard de Indicadores:** Visão geral das demandas registradas, pendentes e prioridades.
+* **Fila Inteligente:** Listagem organizada por urgência com filtros rápidos (`Todas`, `Alta`, `Média`, `Baixa`).
+* **Atendimento e Atualização de Status:** Alteração de status (`Recebido`, `Em Análise`, `Respondido`, `Resolvido`) com registro de histórico e resposta direta no chat.
+* **Publicação de Comunicados:** Envio de avisos gerais para o curso ou direcionados a uma turma específica (ex: `2025.1`).
+* **Gestão de Perfil:** Edição de dados e foto de perfil armazenada em Base64 no banco de dados.
 
 ---
 
-## Cuidados de Segurança Aplicados
-
-1. **Criptografia de Senhas (`scrypt`):** Uso de `generate_password_hash` e `check_password_hash` para impedir armazenamento de senhas em texto puro.
-2. **Proteção contra SQL Injection:** Todas as consultas SQL utilizam *Prepared Statements* / queries parametrizadas (`%s`).
-3. **Proteção CSRF (Código Secreto do Formulário):** Geração de token único por sessão (`secrets.token_hex`) validado no envio de solicitações.
-4. **Validação no Servidor e Prevenção de Escalada de Privilégio:** Bloqueio de entradas vazias e atribuição automática de perfil baseada no padrão oficial de matrícula do SUAP.
-
----
-
-## Estrutura do Banco de Dados (`central_demandas`)
-
-O banco relacional é composto pelas seguintes tabelas integradas:
-* `cursos` — Cursos ofertados no campus
-* `usuarios` — Alunos e coordenadores cadastrados (`matricula`, `senha_hash`, `tipo_usuario`, `id_curso`, `turma`)
-* `categorias` — Tipos de demanda (Matrícula, Professores, Documentação, Infraestrutura, etc.)
-* `status_solicitacao` — Etapas do fluxo de atendimento (Aberta, Em Análise, Em Andamento, Resolvida)
-* `solicitacoes` — Tabela principal com protocolos, prioridades e flag `coletiva`
-* `mensagens` — Histórico do chat vinculado à solicitação (`id_solicitacao`) e ao autor (`id_usuario`)
-* `anexos` — Arquivos comprobatórios vinculados à solicitação (`id_solicitacao`)
-* `historico_status` — Log de movimentações de status
+## 🛠️ Tecnologias Utilizadas
+* **Front-end:** HTML5, CSS3 (Design Responsivo Mobile-First) e JavaScript (Fetch API).
+* **Back-end:** Python 3 com Flask (Arquitetura MVC) e Gunicorn.
+* **Banco de Dados:** MySQL relacional hospedado na nuvem (**Aiven**), composto por 10 tabelas interligadas por chaves primárias e estrangeiras.
+* **Segurança e Integrações:** Criptografia de senhas com hash (`Werkzeug Security`), controle de fuso horário local (`America/Fortaleza / UTC-3`), envio de e-mails transacionais via **EmailJS** e deploy contínuo via **GitHub + Render**.
 
 ---
 
-##  Como Instalar e Rodar Localmente
-
-### Pré-requisitos
-* **Python 3.10+** instalado
-* **MySQL Server** (e MySQL Workbench) em execução
-
-### Passo 1: Clonar o repositório
-```bash
-git clone https://github.com
-cd teste-git
-```
-
-### Passo 2: Configurar o Banco de Dados
-1. Abra o **MySQL Workbench** e conecte-se ao servidor local.
-2. Execute o script SQL do projeto (`central_demandas.sql`) para criar o banco de dados `central_demandas` e suas tabelas.
-3. Confira no arquivo `app.py` (função `conectar_banco`) se `user` e `password` correspondem à sua instância local do MySQL.
-
-### Passo 3: Instalar as dependências Python
-```bash
-pip install flask mysql-connector-python werkzeug
-```
-
-### Passo 4: Iniciar o servidor
-```bash
-python app.py
-```
-Acesse no navegador: **`http://127.0.0.1:5000`**
+## 🗄️ Estrutura do Banco de Dados
+O banco relacional (`defaultdb`) é estruturado nas seguintes tabelas:
+* `cursos` e `categorias` (cadastros base do campus)
+* `usuarios` (alunos e coordenadores com vínculo de curso e foto em `LONGTEXT`)
+* `solicitacoes`, `status_solicitacao` e `historico_status` (ciclo de vida e rastreabilidade dos protocolos)
+* `mensagens` e `anexos` (comunicação e arquivos vinculados ao protocolo)
+* `avisos_coordenacao` e `notificacoes_coord` (comunicados segmentados e retornos de resolução)
 
 ---
 
-## 🧪 Credenciais e Padrões de Teste
+## 🚀 Como Executar Localmente
 
-* **Cadastro de Estudante:** Utilize uma matrícula no padrão acadêmico do IFPI (ex: `2025120IIPI0047`) e senha com 6 ou mais caracteres.
-* **Cadastro de Coordenação:** Utilize uma matrícula SIAPE de 7 dígitos numéricos (ex: `2044342`) e senha com 6 ou mais caracteres.
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com
+   cd central-de-demandas
+   ```
+
+2. **Instale as dependências:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Configure as variáveis de ambiente:**
+   Defina `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `SECRET_KEY` e `TZ=America/Fortaleza`.
+
+4. **Inicie o servidor:**
+   ```bash
+   python app.py
+   ```
+   Acesse no navegador: `http://127.0.0.1:5000`
+
