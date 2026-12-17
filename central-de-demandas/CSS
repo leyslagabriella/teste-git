@@ -37,7 +37,9 @@ body {
 .login-container { display: flex; width: 100%; min-height: 100vh; }
 .login-sidebar { flex: 1; background: linear-gradient(135deg, #0d3b26 0%, #176843 100%); color: white; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
 .login-sidebar .logo { font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
-.login-sidebar .logo { width:30xp; heigth; 30px; object-fit: contain; flex-shrink: 0;}
+.login-sidebar .logo { width: auto; height: auto; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.login-sidebar .logo svg,
+.login-sidebar .logo img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
 .login-sidebar .hero-text h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; }
 .login-sidebar .hero-text p { color: #a3b8ac; font-size: 0.95rem; max-width: 350px; }
 .login-sidebar .footer-info { font-size: 0.8rem; color: #799885; }
@@ -500,4 +502,1235 @@ footer { background-color: var(--primary-color); color: white; text-align: cente
     color: #bbf7d0;
     font-weight: 500;
   }
+
+/* Corrige e centraliza a barra verde do rodapé em todas as telas */
+footer,
+.footer {
+  grid-column: 1 / -1 !important;
+  max-width: 1160px !important;
+  width: calc(100% - 40px) !important;
+  margin: 28px auto 24px auto !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* =========================================================
+   ACABAMENTO VISUAL — MESMO VERDE INSTITUCIONAL DO RODAPÉ (#14532d)
+   ========================================================= */
+
+/* Alarga o container da Área do Aluno para acabar com o bloco estreito no meio */
+#aluno-page .main-content,
+#aluno-page .form-container,
+#secao-acompanhar,
+#secao-nova {
+  max-width: 820px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Cartão principal do protocolo */
+#resultado-protocolo {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Botões principais usando o mesmo verde escuro do rodapé (#14532d) */
+#secao-acompanhar button[onclick*="buscarProtocolo"],
+/* Botão Editar com o mesmo estilo suave do Excluir, usando o verde #14532d */
+#acoes-aluno button:first-child {
+  background: #f0fdf4 !important;
+  color: #14532d !important;
+  border: 1px solid #bbf7d0 !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease !important;
+}
+
+#acoes-aluno button:first-child:hover {
+  background: #dcfce7 !important;
+}
+
+
+
+#secao-acompanhar button[onclick*="buscarProtocolo"]:hover,
+#acoes-aluno button:first-child:hover,
+.chat-input-box button:hover,
+.btn-sim:hover,
+#btn-submit-solicitacao:hover {
+  background: #0f3f22 !important;
+}
+
+/* Botão Excluir em vermelho suave discreto */
+   
+#acoes-aluno:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
+  gap: 10px !important;
+  margin-top: 14px !important;
+}
+
+#acoes-aluno button:last-child {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+  box-shadow: none !important;
+}
+
+#acoes-aluno button:last-child:hover {
+  background: #fee2e2 !important;
+}
+
+/* Área de Chat limpa */
+#chat-messages {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  min-height: 140px !important;
+  max-height: 320px !important;
+  overflow-y: auto !important;
+}
+
+/* Balão da sua mensagem no mesmo verde institucional do rodapé (#14532d) */
+.chat-bubble.aluno {
+  background: #14532d !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.16) !important;
+}
+
+/* Balão da mensagem recebida */
+.chat-bubble.coord {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Campo de digitar mensagem */
+#input-mensagem,
+.chat-input-box input {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-size: 0.88rem !important;
+}
+
+#input-mensagem:focus,
+.chat-input-box input:focus {
+  border-color: #14532d !important;
+  outline: none !important;
+}
+
+/* =========================================================
+   RESPONSIVIDADE — CELULAR (ÁREA DO ALUNO)
+   ========================================================= */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Evita zoom automático no celular sem achatar textarea */
+  input, select, textarea {
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+
+  textarea,
+  #descricao,
+  #nova-descricao {
+    width: 100% !important;
+    min-height: 115px !important;
+    line-height: 1.45 !important;
+    resize: vertical !important;
+  }
+
+  /* Containers principais da Área do Aluno */
+  #aluno-page .main-content,
+  #aluno-page .form-container,
+  #secao-acompanhar,
+  #secao-nova,
+  #resultado-protocolo {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* Definição de Prioridade: pergunta à esquerda e Sim/Não inteiro à direita */
+  .priority-item,
+  .prioridade-item,
+  .toggle-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .priority-item > *:last-child,
+  .prioridade-item > *:last-child,
+  .toggle-group {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Botões Buscar e Minhas Solicitações Registradas com largura total */
+  #secao-acompanhar button[onclick*="buscarProtocolo"],
+  #secao-acompanhar button[onclick*="carregarEAbrirModalSolicitacoes"] {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 11px 16px !important;
+  }
+
+  /* Cabeçalho do resultado do protocolo sem quebrar código nem selos */
+  #resultado-protocolo > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  #res-protocolo,
+  #res-status,
+  #res-prioridade {
+    white-space: nowrap !important;
+  }
+
+  #resultado-protocolo p,
+  #resultado-protocolo div {
+    overflow-wrap: anywhere;
+  }
+
+  /* Botões Editar e Excluir */
+  #acoes-aluno {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  #acoes-aluno button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Linha do tempo alinhada à esquerda (bolinha + texto lado a lado) */
+  #timeline-etapas {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  #timeline-etapas > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    text-align: left !important;
+    gap: 12px !important;
+  }
+
+  /* Caixa de envio do chat: mantém o botão verde dentro da borda */
+  .chat-input-box {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .chat-input-box input,
+  #input-mensagem {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  .chat-input-box button {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .chat-bubble {
+    max-width: 88% !important;
+    word-break: break-word;
+  }
+
+  /* Linha de anexos sem quebrar o link "Abrir / Baixar" em coluna estreita */
+  #lista-anexos > div,
+  .anexo-item {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  /* Modais sempre cabem na tela */
+  [id^="modal-"] > div {
+    width: 94% !important;
+    max-width: 94% !important;
+    max-height: 88vh !important;
+  }
+  /* Remove o efeito de camada dupla (fundo dentro de fundo) apenas no celular */
+  #aluno-page,
+  #aluno-page .main-content,
+  #aluno-page .form-container,
+  #secao-acompanhar,
+  #secao-nova {
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  /* Mantém apenas um card limpo por seção */
+  #resultado-protocolo {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+  }
+
+  /* Selo "Recebido" alinhado dentro do cabeçalho do protocolo */
+  div:has(> #res-status),
+  #resultado-protocolo > div:first-child > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+  }
+
+  #res-status {
+    position: static !important;
+    margin: 4px 0 0 0 !important;
+    align-self: flex-start !important;
+  }
+
+    /* Espaço interno da caixa onde ficam as mensagens */
+  div:has(> .chat-bubble),
+  #lista-mensagens {
+    padding: 12px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Limita a largura e arredonda os quatro cantos de cada balão */
+  .chat-bubble {
+    max-width: 85% !important;
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Botão verde de enviar mensagem travado dentro da caixa */
+  div:has(> input[placeholder*="mensagem"]),
+  div:has(> #input-mensagem) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  div:has(> input[placeholder*="mensagem"]) > input,
+  div:has(> #input-mensagem) > input {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: 0 !important;
+  }
+
+  div:has(> input[placeholder*="mensagem"]) > button,
+  div:has(> #input-mensagem) > button {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+  }
+  /* Topo (navbar) organizado em 2 linhas no celular sem cortar nada */
+  header,
+  nav,
+  .navbar,
+  .topbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+
+  /* Impede que o ícone/logo da esquerda encolha até virar um ponto */
+  header img,
+  header svg,
+  nav img,
+  nav svg,
+  .navbar img,
+  .navbar svg {
+    flex-shrink: 0 !important;
+  }
+
+  header > div:first-child,
+  nav > div:first-child,
+  .navbar > div:first-child {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 65% !important;
+    min-width: 0 !important;
+  }
+
+  /* Mantém os botões/links de navegação em uma linha limpa sem quebrar em 3 linhas */
+  header button,
+  header a,
+  nav button,
+  nav a,
+  .navbar button,
+  .navbar a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.82rem !important;
+    padding: 6px 10px !important;
+    max-width: 100% !important;
+  }
+
+  /* Remove o contorno duplo (camada dentro de camada) apenas no celular */
+  #aluno-page section,
+  #aluno-page .card,
+  #aluno-page .container,
+  #aluno-page .box,
+  #aluno-page .panel,
+  #secao-acompanhar > div:not(#resultado-protocolo),
+  #secao-nova > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Deixa apenas o card principal do protocolo com fundo branco e borda única */
+  #resultado-protocolo {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    margin: 10px 0 0 0 !important;
+    padding: 14px !important;
+  }
+  /* Restaura o tamanho e o ícone do botão vermelho de sair no topo */
+  header button:last-of-type,
+  nav button:last-of-type,
+  .navbar button:last-of-type,
+  button[onclick*="logout"],
+  button[onclick*="sair"],
+  button[onclick*="Sair"] {
+    min-width: 38px !important;
+    min-height: 36px !important;
+    width: auto !important;
+    padding: 6px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    overflow: visible !important;
+  }
+
+  /* Evita corte de texto na faixa verde da tela de login */
+  #login-page,
+  #login-page > div,
+  #login-page section {
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  #login-page h1,
+  #login-page h2,
+  #login-page p {
+    max-width: 100% !important;
+    padding-right: 4px !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  /* Mantém a tela de login intacta no topo */
+  .login-sidebar {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+  }
+
+  /* Fila Inteligente: transforma cada linha da tabela em cartão no celular (sem depender de #coord-page) */
+  table,
+  table tbody {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  table thead {
+    display: none !important;
+  }
+
+  table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  table tbody td {
+    display: block !important;
+    width: 100% !important;
+    padding: 2px 0 !important;
+    border: none !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Botão de abrir dentro de cada cartão da Fila Inteligente */
+  table tbody td:last-child button,
+  table tbody td:last-child a {
+    width: 100% !important;
+    margin-top: 6px !important;
+    padding: 10px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Evita que Publicar Comunicado e Demandas Coletivas vazem pela borda direita */
+  main,
+  section,
+  form,
+  input,
+  textarea,
+  select {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Empilha "Status do Atendimento:", select e botão "Atualizar Status" */
+  #acoes-coordenacao:not(.hidden):not([style*="display: none"]):not([style*="display:none"]),
+  #acoes-coordenacao > div,
+  div:has(> select):has(> button) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  #acoes-coordenacao label,
+  div:has(> select):has(> button) label,
+  div:has(> select):has(> button) span {
+    width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    text-align: left !important;
+  }
+
+  #acoes-coordenacao select,
+  #acoes-coordenacao button,
+  div:has(> select):has(> button) select,
+  div:has(> select):has(> button) button {
+    width: 100% !important;
+    min-height: 44px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+  }
+
+    /* Mantém caixas de erro ocultas quando estiverem com display: none ou .hidden */
+  div[style*="display: none"],
+  div[style*="display:none"],
+  .hidden {
+    display: none !important;
+  }
+
+    /* Mantém o formulário ativo em coluna única sem exibir o formulário escondido */
+  .login-form-wrapper,
+  .login-form-wrapper > div,
+  .login-form-wrapper form:not(.hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .login-form-wrapper form.hidden,
+  #form-login.hidden,
+  #form-cadastro.hidden,
+  .hidden {
+    display: none !important;
+  }
+
+
+
+  /* Cartões da Fila Inteligente mais compactos e organizados em grade */
+  table tbody tr {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: center !important;
+    gap: 6px 8px !important;
+    padding: 14px !important;
+  }
+
+  /* Código na esquerda e Prioridade na direita da primeira linha */
+  table tbody td:nth-child(1) {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+  }
+
+  table tbody td:nth-child(4) {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 !important;
+    width: auto !important;
+    justify-self: end !important;
+  }
+
+  /* Aluno e assunto ocupando a largura inteira */
+  table tbody td:nth-child(2) {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+
+  /* Categoria à esquerda e Status à direita */
+  table tbody td:nth-child(3) {
+    grid-column: 1 / 2 !important;
+    grid-row: 3 !important;
+    font-size: 0.85rem !important;
+    color: #475569 !important;
+  }
+
+  table tbody td:nth-child(5) {
+    grid-column: 2 / 3 !important;
+    grid-row: 3 !important;
+    width: auto !important;
+    justify-self: end !important;
+  }
+
+  /* Botão Abrir inteiro na base do cartão */
+  table tbody td:last-child {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+  }
+
+  table tbody td:last-child button,
+  table tbody td:last-child a {
+    margin-top: 6px !important;
+  }
+
+
+  /* Devolve o destaque branco limpo aos cartões da Página Inicial no celular */
+  #cards-aluno-home > div {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  }
+  /* Tela de login empilhada e sem cortar texto na faixa verde */
+  .login-container {
+    flex-direction: column !important;
+    min-height: 100vh !important;
+  }
+
+  .login-sidebar {
+    flex: none !important;
+    width: 100% !important;
+    padding: 24px 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  .login-sidebar .hero-text h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .login-sidebar .hero-text p {
+    max-width: 100% !important;
+    font-size: 0.9rem !important;
+  }
+
+  .login-form-wrapper {
+    width: 100% !important;
+    padding: 24px 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Barra superior com logo e botões inteiros */
+  header.topbar {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+
+  .header-logo {
+    gap: 8px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .header-logo svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0 !important;
+  }
+  /* Mantém "IFPI Campus Paulistana" em uma linha sem encostar no título */
+  .login-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .login-sidebar .logo {
+    width: auto !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .login-sidebar .logo svg,
+  .login-sidebar .logo img {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Impede o ícone de dentro do botão vermelho de sair de encolher */
+  header.topbar button svg,
+  header.topbar a svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+  }
+  /* Esconde a barra superior enquanto a tela de login estiver visível */
+  .hidden,
+  header.topbar.hidden,
+  body:has(#login-page.active) header.topbar {
+    display: none !important;
+  }
+  /* Encosta sininho e botão de sair/voltar na borda direita da topbar */
+  header.topbar {
+    position: relative !important;
+    padding-right: 12px !important;
+  }
+
+  header.topbar > div:last-child,
+  header.topbar > nav {
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* Mantém o botão de sair/voltar visível com texto e ícone */
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
+    width: auto !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 0.8rem !important;
+    color: #b91c1c !important;
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+  }
+
+  /* Alinha rótulo, input, legenda e botões da aba Acompanhar na mesma linha vertical */
+  #secao-acompanhar {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 18px 16px !important;
+    margin: 12px !important;
+    width: calc(100% - 24px) !important;
+    box-sizing: border-box !important;
+  }
+
+  #secao-acompanhar > div,
+  #secao-acompanhar .form-group,
+  #secao-acompanhar .input-icon-wrapper,
+  #secao-acompanhar label,
+  #secao-acompanhar small,
+  #secao-acompanhar p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+
+  #secao-acompanhar input,
+  #input-protocolo {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 6px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #secao-acompanhar button[onclick*="buscarProtocolo"],
+  #secao-acompanhar button[onclick*="carregarEAbrirModalSolicitacoes"] {
+    width: 100% !important;
+    margin: 8px 0 0 0 !important;
+  }
+
+  /* Barra superior no mesmo verde do rodapé com textos e ícones brancos */
+  header.topbar {
+    background: #14532d !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  /* Título e ícone de chapéu em branco */
+  header.topbar .header-logo,
+  header.topbar .header-logo span,
+  header.topbar .header-logo svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+
+  /* Linha de baixo: links à esquerda, sininho e sair à direita */
+  header.topbar > div:last-child,
+  header.topbar > nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+  }
+
+  /* Página Inicial e Área do Aluno alinhados à esquerda em branco */
+  header.topbar a,
+  header.topbar button:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    font-weight: 600 !important;
+  }
+
+  header.topbar a.active,
+  header.topbar button.active:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
+
+  /* Empurra o sininho para a direita mantendo o botão de sair ao lado */
+  header.topbar button:has(#badge-qtd-avisos) {
+    margin-left: auto !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 8px !important;
+  }
+
+  header.topbar button:has(#badge-qtd-avisos) svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+
+  /* Botão de sair no canto direito com contraste limpo sobre o fundo verde */
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
+    margin-left: 0 !important;
+    background: rgba(239, 68, 68, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(254, 202, 202, 0.45) !important;
+    border-radius: 8px !important;
+  }
+
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+  /* Anexos: nome do arquivo em cima e "Abrir / Baixar" inteiro embaixo */
+  div:has(> a[href*="upload"]),
+  div:has(> a[download]),
+  #lista-anexos > div,
+  .anexo-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  div:has(> a[href*="upload"]) > span,
+  div:has(> a[download]) > span,
+  #lista-anexos > div > span {
+    width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 1.35 !important;
+  }
+
+  div:has(> a[href*="upload"]) > a,
+  div:has(> a[download]) > a,
+  #lista-anexos a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    align-self: flex-start !important;
+    font-weight: 600 !important;
+  }
+
+  /* Empurra sininho + botão de sair para a borda direita, longe de "Área do Aluno" */
+  header.topbar > div:last-child,
+  header.topbar > nav {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  header.topbar > div:last-child > div:has(#badge-qtd-avisos),
+  header.topbar > nav > div:has(#badge-qtd-avisos),
+  header.topbar button:has(#badge-qtd-avisos) {
+    margin-left: auto !important;
+  }
+
+  /* Selo de prioridade e solicitação coletiva com respiro limpo */
+  #res-prioridade,
+  #resultado-protocolo span:has(> svg),
+  #resultado-protocolo > div:first-child span {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 6px !important;
+    padding: 5px 10px !important;
+    line-height: 1.35 !important;
+    border-radius: 10px !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+}
+/* Barra superior verde institucional também no notebook */
+header.topbar {
+  background: #14532d !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+}
+
+header.topbar .header-logo,
+header.topbar .header-logo span,
+header.topbar .header-logo svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+header.topbar a,
+header.topbar button:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+  color: rgba(255, 255, 255, 0.92) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+}
+
+header.topbar a.active,
+header.topbar button.active:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+header.topbar button:has(#badge-qtd-avisos) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 8px !important;
+}
+
+header.topbar button:has(#badge-qtd-avisos) svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(254, 202, 202, 0.45) !important;
+  border-radius: 8px !important;
+}
+
+header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+/* Mantém texto branco legível ao tocar/passar o mouse em Buscar e Editar Solicitação */
+#secao-acompanhar button[onclick*="buscarProtocolo"]:hover,
+#secao-acompanhar button[onclick*="buscarProtocolo"]:active,
+#secao-acompanhar button[onclick*="buscarProtocolo"]:focus,
+#acoes-aluno button:first-child:hover,
+#acoes-aluno button:first-child:active,
+#acoes-aluno button:first-child:focus {
+  background: #14532d !important;
+  color: #ffffff !important;
+  border-color: #14532d !important;
+}
+
+/* Mantém os selos de prioridade e solicitação coletiva visíveis e alinhados */
+#res-prioridade,
+#resultado-protocolo > div:first-child span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  line-height: 1.25 !important;
+}
+/* Container dos 4 botões de filtro da Fila Inteligente */
+div:has(> button[onclick*="filtrarFilaPorPrioridade"]) {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Estilo limpo em pílula para Todas, Alta, Média e Baixa */
+button[onclick*="filtrarFilaPorPrioridade"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* Destaque verde institucional no filtro selecionado */
+button[onclick*="filtrarFilaPorPrioridade"].active {
+  background: #14532d !important;
+  color: #ffffff !important;
+  border-color: #14532d !important;
+}
+
+/* No celular, coloca o título em cima e os 4 botões lado a lado embaixo */
+@media (max-width: 768px) {
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) h2,
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) h3 {
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  div:has(> button[onclick*="filtrarFilaPorPrioridade"]) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+
+  button[onclick*="filtrarFilaPorPrioridade"] {
+    width: 100% !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+/* Botão e modal de Comunicados exclusivos para celular */
+.btn-comunicado-mobile,
+.modal-comunicado-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .btn-comunicado-mobile {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #14532d !important;
+    color: #ffffff !important;
+    border: 1px solid #14532d !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+
+  .modal-comunicado-mobile.aberto {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+  }
+
+  .modal-comunicado-conteudo {
+    width: 100% !important;
+    max-width: 96vw !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .modal-comunicado-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  .modal-comunicado-topo button {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+  }
+  #modal-comunicado-corpo {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #modal-comunicado-corpo > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 2px 2px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+  }
+
+  #modal-comunicado-corpo input,
+  #modal-comunicado-corpo textarea,
+  #modal-comunicado-corpo button {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  /* Notificação flutuante (toast) limpa e alinhada no topo do celular */
+    #toast-notificacao:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 0 auto !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22) !important;
+    z-index: 99999 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Coloca o ícone à esquerda e o texto à direita */
+  #toast-icone {
+    order: -1 !important;
+    flex-shrink: 0 !important;
+  }
+
+  #toast-texto {
+    flex: 1 1 auto !important;
+    font-size: 0.86rem !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+
+
+}
 
